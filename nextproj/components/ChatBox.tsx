@@ -1,10 +1,11 @@
 "use client";
-
 import axios from "axios";
+import { useRouter } from "next/dist/client/components/navigation";
 import { useState } from "react";
 
 export function ChatBox() {
     const [message, setMessage] = useState("");
+    const router = useRouter();
 
     return(
         <div>
@@ -16,9 +17,14 @@ export function ChatBox() {
                     />
                     <button 
                         className="bg-blue-200 text-black p-6 rounded m-2 cursor-pointer"
-                        onClick={() => {
-                        axios.post("");
+                        onClick={async () => {
+                        const response = await axios.post("/conversations", {
+                            prompt: message
+                        });
+                        router.push(`/conversations/${response.data.id}`);
+                        // alert(`Conversation ID: ${response.data.id}`);
                         }}
+                        
                     >
                     Send
                     </button>

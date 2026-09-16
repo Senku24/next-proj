@@ -1,6 +1,17 @@
+import { NextRequest } from "next/server";
+import { db } from "../../../src/prisma/db";
 
-export async function POST() {
-    return Response.json({ message: "POST request received" });
+export async function POST(req: NextRequest) {
+    const body = await req.json();
+    const response = await db.orm.public.Conversation.create({
+        initialPrompt: body.prompt,
+    });
+    await db.orm.public.Message.create({
+        conversationId: response.id,
+        message: body.initialPrompt,
+        role: "User",
+    });
+    return Response.json({ message: "convo started..", id: response.id });
 }
 
 
