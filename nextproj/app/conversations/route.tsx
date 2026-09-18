@@ -8,13 +8,14 @@ export async function POST(req: NextRequest) {
     });
     await db.orm.public.Message.create({
         conversationId: response.id,
-        message: body.initialPrompt,
+        message: body.prompt,
         role: "User",
     });
     return Response.json({ message: "convo started..", id: response.id });
 }
 
 
-export async function GET() {
-    return Response.json({ message: "GET request received" });
-}
+// export async function GET(req: NextRequest) {
+//     const messageId = req.nextUrl.searchParams.get("messageId");
+//     return Response.json({ message: "GET request received" });
+// }
